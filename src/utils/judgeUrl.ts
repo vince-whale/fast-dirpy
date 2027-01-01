@@ -39,6 +39,9 @@ export function judgeUrl(url: string): UrlType {
   else if (url.includes('youporn.com')) {
     return UrlType.YouPorn
   }
+  else if (url.includes('jable.tv') || url.startsWith('jable:')) {
+    return UrlType.Jable
+  }
   else if (
     url.endsWith('.m3u8')
     || url.includes('.m3u8') && !url.endsWith('.mp4')

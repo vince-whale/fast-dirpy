@@ -43,6 +43,11 @@ A simple library/CLI to download youtube(etc.) videos.
 
 - [missav](https://missav.ws/)
 
+> [!NOTE]
+> Jable is behind a Cloudflare challenge that plain HTTP clients cannot pass. Configure `puppeteer.executablePath` in fast-dirpy.config (or pass `--chromePath`) so a real browser can render the page; if the challenge still stalls, point `puppeteer.userDataDir` at a persistent profile, or save the page HTML from your browser and use `jable:/path/to/file.html`.
+
+- [jable](https://jable.tv/)
+
 > [!WARNING]
 > XHamster requests are mostly failed, so above v1.0.2, it also provides manual link extract method.
 > download the html page(no js and css needed, only html), then pass the local file path to extract m3u8 source.

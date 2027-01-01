@@ -9,6 +9,7 @@ export interface Options {
   puppeteer?: {
     executablePath: string
     headless?: boolean
+    userDataDir?: string
   }
 }
 
@@ -46,4 +47,5 @@ export enum UrlType {
   MP4,
   Eporner,
   YouPorn,
+  Jable,
 }

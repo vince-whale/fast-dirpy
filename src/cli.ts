@@ -5,7 +5,7 @@ import { bold, dim } from 'ansis'
 import { cac } from 'cac'
 import restoreCursor from 'restore-cursor'
 import pkgJson from '../package.json'
-import { downloadUgoiraVideo, getAnimeIdHentaiLink, getBilibiliLink, getDirpyLink, getEpornerLink, getKoreanPmLink, getLewdNinjaLink, getSfmCompileLink, getWowxxxLink, getXHamsterLink, getYoupornLink } from './core'
+import { downloadUgoiraVideo, getAnimeIdHentaiLink, getBilibiliLink, getDirpyLink, getEpornerLink, getJableLink, getKoreanPmLink, getLewdNinjaLink, getSfmCompileLink, getWowxxxLink, getXHamsterLink, getYoupornLink } from './core'
 import { UrlType } from './types'
 import { downloadMultipleVideos } from './utils/downloader'
 import { judgeUrl } from './utils/judgeUrl'
@@ -65,6 +65,19 @@ cli.command('get <url>', 'get video direct link.')
         url,
         cwd: config,
       }, proxyOptions)
+
+      console.log(videoLink)
+    }
+
+    else if (urlType === UrlType.Jable) {
+      logger.info('Matched link source: Jable.')
+      const videoLink = await getJableLink({
+        url,
+        cwd: config,
+      }, {
+        ...proxyOptions,
+        ...puppeteerOptions,
+      })
 
       console.log(videoLink)
     }

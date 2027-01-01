@@ -8,6 +8,7 @@ import {
   getBilibiliLink,
   getDirpyLink,
   getHanimeLink,
+  getJableLink,
   getKoreanPmLink,
   getLewdNinjaLink,
   getSfmCompileLink,
@@ -73,6 +74,19 @@ export async function fastLink(params: DirectLinkParams, options: Partial<Option
     }, proxyOptions)
 
     return videoLinks
+  }
+  else if (urlType === UrlType.Jable) {
+    logger.info('Matched link source: Jable.')
+
+    const videoLink = await getJableLink({
+      url,
+      cwd,
+    }, {
+      ...proxyOptions,
+      ...puppeteerOptions,
+    })
+
+    return videoLink
   }
   else if (urlType === UrlType.Wowxxx) {
     logger.info('Matched link source: Wowxxx.')

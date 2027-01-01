@@ -8,6 +8,7 @@ import {
   downloadDirpy,
   downloadEporner,
   downloadHanime,
+  downloadJable,
   downloadKoreanPm,
   downloadLewdNinjaVideo,
   downloadMissav,
@@ -180,6 +181,7 @@ export async function downloadMultipleVideos(params: DownloadParams[], options?:
   const animeIdHentaiParams = params.filter(param => param.urlType === UrlType.AnimeIdHentai)
   const koreanPmParams = params.filter(param => param.urlType === UrlType.KoreanPM)
   const hanimeParams = params.filter(param => param.urlType === UrlType.Hanime)
+  const jableParams = params.filter(param => param.urlType === UrlType.Jable)
   const wowxxxParams = params.filter(param => param.urlType === UrlType.Wowxxx)
   const xHamsterParams = params.filter(param => param.urlType === UrlType.XHamster)
   const dirpyParams = params.filter(param => param.urlType === UrlType.Dirpy)
@@ -213,6 +215,13 @@ export async function downloadMultipleVideos(params: DownloadParams[], options?:
 
   if (hanimeParams.length > 0) {
     await downloadHanime(hanimeParams, {
+      ...options!.proxyOptions,
+      ...options!.puppeteerOptions,
+    })
+  }
+
+  if (jableParams.length > 0) {
+    await downloadJable(jableParams, {
       ...options!.proxyOptions,
       ...options!.puppeteerOptions,
     })
